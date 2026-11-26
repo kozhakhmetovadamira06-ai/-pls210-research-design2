@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Family Expectations, Political Voice · Part 2</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍒</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF2DE;
+    --card:#FFFBF0;
+    --ink:#1A1210;
+    --ink-soft:#4B3630;
+    --ink-faint:#7A6055;
+    --cherry:#9E1B3C;
+    --cherry-dark:#701530;
+    --cherry-tint:#F6DCE2;
+    --rule:#E7D6AE;
+    --shadow: rgba(30,10,15,0.14);
+    --focus:#9E1B3C;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --cream:#20090F; --card:#2C1119; --ink:#F7EEDD; --ink-soft:#E3C9BE;
+      --ink-faint:#B78C90; --cherry:#F0879F; --cherry-dark:#C6597A; --cherry-tint:#3A1620;
+      --rule:#4E2530; --shadow: rgba(0,0,0,0.4); --focus:#F0879F;
+    }
+  }
+  :root[data-theme="dark"]{
+    --cream:#20090F; --card:#2C1119; --ink:#F7EEDD; --ink-soft:#E3C9BE;
+    --ink-faint:#B78C90; --cherry:#F0879F; --cherry-dark:#C6597A; --cherry-tint:#3A1620;
+    --rule:#4E2530; --shadow: rgba(0,0,0,0.4); --focus:#F0879F;
+  }
+
+  *{box-sizing:border-box;}
+  html{font-size:19px;}
+  html,body{height:100%;}
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:"Newsreader", Georgia, "Times New Roman", serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  b, strong{ font-weight:700; }
+
+  .deck{ position:relative; height:100dvh; overflow:hidden; perspective:1600px; }
+
+  /* cute touch: drifting quotation marks — this study is about her own words */
+  .decor{ position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+  .petal{
+    position:absolute; top:-14vh; font-family:Georgia, "Times New Roman", serif; font-weight:700;
+    color:var(--cherry); opacity:.16; animation:drift linear infinite; will-change:transform; line-height:1;
+  }
+  @keyframes drift{ 0%{transform:translateY(-10vh) translateX(0) rotate(-6deg);} 100%{transform:translateY(114vh) translateX(30px) rotate(6deg);} }
+  @media (prefers-reduced-motion: reduce){ .decor{ display:none; } }
+
+  .chrome{
+    position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
+    padding:1.2rem clamp(1.2rem,4vw,2.5rem); font-size:0.82rem; letter-spacing:.04em; color:var(--ink-faint);
+    z-index:5; pointer-events:none;
+  }
+  .chrome .page{color:var(--ink-soft);}
+  .chrome .page b{color:var(--cherry); font-weight:700;}
+
+  .progress{ position:absolute; top:0; left:0; right:0; height:4px; background:var(--rule); z-index:6; }
+  .progress-fill{ height:100%; background:var(--cherry); width:6%; transition:width .5s ease; }
+
+  main#slides{ position:relative; height:100%; }
+
+  .slide{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    padding:clamp(5rem,10vw,6.5rem) clamp(1.6rem,7vw,4.5rem) clamp(3.2rem,6vw,4.5rem);
+    opacity:0; pointer-events:none; overflow-y:auto; background:var(--cream);
+    transform:translateX(0) rotateY(0deg);
+    transition:transform .55s cubic-bezier(.22,.61,.36,1), opacity .48s ease;
+    backface-visibility:hidden; transform-style:preserve-3d;
+  }
+  .slide.no-anim{ transition:none !important; }
+  .slide.active{ opacity:1; pointer-events:auto; transform:translateX(0) rotateY(0deg); z-index:2; }
+  .slide.enter-right{ opacity:0; transform:translateX(7%) rotateY(20deg); transform-origin:right center; }
+  .slide.enter-left{ opacity:0; transform:translateX(-7%) rotateY(-20deg); transform-origin:left center; }
+  .slide.exit-left{ opacity:0; transform:translateX(-7%) rotateY(-20deg); transform-origin:left center; }
+  .slide.exit-right{ opacity:0; transform:translateX(7%) rotateY(20deg); transform-origin:right center; }
+  @media (prefers-reduced-motion: reduce){
+    .slide{ transition:opacity .3s ease; transform:none !important; }
+  }
+
+  .col{ max-width:720px; width:100%; margin:0 auto; }
+  .col.wide{ max-width:980px; }
+
+  .kicker{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.92rem; letter-spacing:.05em; color:var(--cherry); margin:0 0 1.3rem; }
+  h1.big{ font-size:clamp(2.5rem,6vw,3.9rem); line-height:1.1; font-weight:600; margin:0 0 1.2rem; color:var(--ink); }
+  h2{ font-size:clamp(1.8rem,3.8vw,2.4rem); line-height:1.18; font-weight:600; margin:0 0 1.4rem; color:var(--ink); }
+  h3{ font-weight:600; color:var(--ink); }
+  p.lede{ font-size:1.32rem; line-height:1.6; color:var(--ink-soft); margin:0 0 1.7rem; max-width:58ch; }
+  .byline{ font-size:1.1rem; color:var(--ink-soft); }
+
+  ul.notes{ list-style:none; margin:0 0 1.5rem; padding:0; }
+  ul.notes li{ position:relative; padding-left:1.6rem; margin-bottom:1rem; font-size:1.24rem; line-height:1.55; color:var(--ink); }
+  ul.notes li::before{ content:"—"; position:absolute; left:0; color:var(--cherry); font-weight:700; }
+  ul.notes.plus li::before{content:"+"; color:var(--cherry);}
+  ul.notes.dot li::before{content:"•"; color:var(--cherry);}
+
+  ol.expect{ margin:0 0 1.5rem; padding:0; list-style:none; counter-reset:exp; }
+  ol.expect li{ counter-increment:exp; position:relative; padding-left:2.4rem; margin-bottom:1.1rem; font-size:1.24rem; line-height:1.55; color:var(--ink); }
+  ol.expect li::before{
+    content:counter(exp); position:absolute; left:0; top:-0.06em; font-family:"IBM Plex Mono",monospace; font-weight:600;
+    font-size:1rem; color:var(--cream); background:var(--cherry);
+    border-radius:50%; width:1.7rem; height:1.7rem; display:flex; align-items:center; justify-content:center;
+  }
+
+  .tagline{ font-style:italic; color:var(--ink-soft); font-size:1.2rem; border-left:3px solid var(--cherry); padding-left:1.2rem; margin:1.3rem 0; }
+
+  .cite-chip{
+    display:inline-block; font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.82rem;
+    color:var(--cherry); background:var(--cherry-tint); border:1.5px solid var(--cherry);
+    border-radius:999px; padding:.22rem .75rem; margin:.18rem .35rem .18rem 0;
+  }
+
+  /* generic card system */
+  .card-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; margin:1.5rem 0 1.6rem; }
+  @media (max-width:760px){ .card-grid{grid-template-columns:1fr;} }
+  .card{
+    background:var(--card); border:1px solid var(--rule); border-top:5px solid var(--cherry);
+    border-radius:6px; padding:1.3rem 1.4rem; box-shadow:0 8px 20px var(--shadow);
+  }
+  .card h3{ font-size:1.12rem; margin:0 0 .5rem; }
+  .card p{ font-size:1.05rem; line-height:1.5; margin:0; color:var(--ink-soft); }
+  .card .so-what{ margin-top:.7rem; padding-top:.6rem; border-top:1px dashed var(--rule); font-size:1.02rem; color:var(--cherry-dark); font-weight:600; line-height:1.45; }
+  .card .so-what span{ font-weight:400; color:var(--ink-soft); }
+
+  /* --- slide 4: comparison layout --- */
+  .compare{ display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; margin:1.5rem 0 1.2rem; }
+  @media (max-width:760px){ .compare{grid-template-columns:1fr;} }
+  .compare .box{ padding:1.4rem 1.5rem; border-radius:6px; }
+  .compare .box.muted{ background:transparent; border:2px dashed var(--rule); }
+  .compare .box.muted h3{ color:var(--ink-faint); }
+  .compare .box.highlight{ background:var(--card); border-top:5px solid var(--cherry); border:1px solid var(--rule); border-top-width:5px; box-shadow:0 8px 20px var(--shadow); }
+  .compare .box.highlight h3{ color:var(--cherry); }
+  .compare h3{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.86rem; letter-spacing:.03em; margin:0 0 .8rem; }
+  .compare p{ font-size:1.16rem; line-height:1.5; margin:0 0 .8rem; color:var(--ink); }
+  .compare .small{ font-size:1rem; font-style:italic; color:var(--ink-faint); }
+  .why-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:0 0 1.4rem; }
+  @media (max-width:760px){ .why-row{grid-template-columns:1fr;} }
+  .why-row .mini{ background:var(--cherry-tint); border-radius:6px; padding:1rem 1.1rem; font-size:1rem; line-height:1.45; color:var(--ink-soft); }
+  .why-row .mini b{ display:block; color:var(--cherry-dark); margin-bottom:.3rem; font-size:1.02rem; }
+
+  /* --- slide 5: positioning map --- */
+  .map-wrap{ display:flex; justify-content:center; margin:1.1rem 0 1.2rem; }
+  .map-wrap svg{ width:100%; max-width:640px; height:auto; }
+  .map-wrap text{ font-family:"IBM Plex Mono", monospace; }
+
+  /* --- grouped literature panels (slide 7) --- */
+  .funnel{ display:flex; align-items:stretch; gap:0; margin:1.5rem 0 1.2rem; }
+  @media (max-width:900px){ .funnel{flex-direction:column; gap:1rem;} }
+  .funnel .panel{ flex:1; background:var(--card); border:1px solid var(--rule); border-top:5px solid var(--cherry); border-radius:6px; padding:1.2rem 1.25rem; box-shadow:0 6px 16px var(--shadow); }
+  .funnel .panel.gap{ background:var(--cherry); border-color:var(--cherry-dark); }
+  .funnel .panel.gap h3, .funnel .panel.gap p, .funnel .panel.gap .so-what{ color:var(--cream); border-color:rgba(255,255,255,.35); }
+  .funnel .panel h3{ font-size:1.05rem; margin:0 0 .5rem; }
+  .funnel .panel p{ font-size:.98rem; line-height:1.45; margin:0 0 .6rem; color:var(--ink-soft); }
+  .funnel .panel .so-what{ margin-top:.6rem; padding-top:.55rem; border-top:1px dashed var(--rule); font-size:.94rem; color:var(--cherry-dark); font-weight:600; line-height:1.42; }
+  .funnel .panel .cite-list{ margin-top:.7rem; }
+  .funnel .arrow{ display:flex; align-items:center; justify-content:center; padding:0 .4rem; color:var(--ink-faint); font-size:1.5rem; }
+  @media (max-width:900px){ .funnel .arrow{ transform:rotate(90deg); padding:.1rem 0; } }
+
+  /* --- concepts grid (slide 9) --- */
+  .concepts{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; margin:1.5rem 0 1.5rem; }
+  @media (max-width:640px){ .concepts{grid-template-columns:1fr;} }
+
+  /* --- meaning-map diagram --- */
+  .diagram-wrap{ display:flex; justify-content:center; margin:1.1rem 0 1.3rem; }
+  .diagram-wrap svg{ width:100%; max-width:580px; height:auto; }
+  .diagram-wrap text{ font-family:"IBM Plex Mono", monospace; font-weight:600; }
+  .mm-line{ fill:none; stroke:var(--cherry); stroke-opacity:.55; stroke-width:2.5; stroke-linecap:round; stroke-dasharray:340; stroke-dashoffset:340; transition:stroke-dashoffset 1.1s ease; }
+  .mm-node{ opacity:0; transform:scale(.85); transform-origin:center; transition:opacity .5s ease, transform .5s ease; }
+  .slide.active .mm-line{ stroke-dashoffset:0; }
+  .slide.active .mm-line.l2{ transition-delay:.15s; }
+  .slide.active .mm-line.l3{ transition-delay:.3s; }
+  .slide.active .mm-line.l4{ transition-delay:.45s; }
+  .slide.active .mm-node.n1{ opacity:1; transform:scale(1); transition-delay:1.0s; }
+  .slide.active .mm-node.n2{ opacity:1; transform:scale(1); transition-delay:1.15s; }
+  .slide.active .mm-node.n3{ opacity:1; transform:scale(1); transition-delay:1.3s; }
+  .slide.active .mm-node.n4{ opacity:1; transform:scale(1); transition-delay:1.45s; }
+  .slide.active .mm-node.center{ opacity:1; transform:scale(1); transition-delay:0s; }
+  .mm-pulse{ animation:mmpulse 3s ease-in-out infinite; }
+  @keyframes mmpulse{ 0%,100%{ filter:drop-shadow(0 0 0px var(--cherry)); } 50%{ filter:drop-shadow(0 0 10px var(--cherry)); } }
+  @media (prefers-reduced-motion: reduce){
+    .mm-line{ transition:none; stroke-dashoffset:0; } .mm-node{ transition:none; opacity:1; transform:scale(1); } .mm-pulse{ animation:none; }
+  }
+
+  /* --- personal slides --- */
+  .note{ background:var(--card); border-left:5px solid var(--cherry); border-radius:0 6px 6px 0; padding:1.5rem 1.7rem; box-shadow:0 8px 20px var(--shadow); }
+  .note p{ font-size:1.22rem; line-height:1.62; margin:0 0 1rem; color:var(--ink); }
+  .note p:last-child{ margin-bottom:0; }
+
+  .note-stack{ display:flex; flex-direction:column; gap:1.1rem; margin:1.4rem 0; }
+  .note-chunk{ background:var(--card); border-left:5px solid var(--cherry); border-radius:0 6px 6px 0; padding:1.15rem 1.4rem; box-shadow:0 6px 16px var(--shadow); }
+  .note-chunk .chunk-label{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.78rem; letter-spacing:.05em; color:var(--cherry); margin:0 0 .5rem; text-transform:uppercase; }
+  .note-chunk p{ font-size:1.14rem; line-height:1.55; margin:0; color:var(--ink); }
+
+  /* --- references --- */
+  .refs{ columns:2; column-gap:2.2rem; margin:1.4rem 0; counter-reset:ref; }
+  @media (max-width:760px){ .refs{columns:1;} }
+  .refs p{ counter-increment:ref; position:relative; padding-left:1.7rem; font-size:.96rem; line-height:1.5; margin:0 0 1rem; break-inside:avoid; color:var(--ink); }
+  .refs p::before{ content:counter(ref) "."; position:absolute; left:0; top:0; color:var(--cherry); font-weight:700; font-family:"IBM Plex Mono", monospace; font-size:.85rem; }
+  .refs p i{ font-style:italic; }
+
+  .closing h1.big{margin-bottom:.7rem;}
+  .closing .byline{display:block; margin-top:2.2rem;}
+
+  .controls{ position:absolute; bottom:1.2rem; right:clamp(1.2rem,4vw,2.5rem); display:flex; gap:.6rem; z-index:6; }
+  .controls button{
+    width:2.9rem; height:2.9rem; border-radius:50%; border:2px solid var(--cherry); background:var(--card); color:var(--cherry);
+    font-size:1.2rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center;
+    transition:background .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .controls button:hover{ background:var(--cherry); color:var(--cream); box-shadow:0 6px 16px var(--shadow); }
+  .controls button:active{ transform:scale(.92); }
+  .controls button:focus-visible{ outline:2px solid var(--focus); outline-offset:2px; }
+  /* ---------- Part 2 additions ---------- */
+  .slide{ align-items:flex-start; }
+  .slide > .col{ margin:auto; }
+  .refs.tight p{ font-size:.86rem; margin-bottom:.6rem; line-height:1.4; }
+  .slide.compact h2{ margin-bottom:.9rem; }
+  .slide.compact .rq-box{ padding:1.1rem 1.4rem; margin:.4rem 0 1rem; }
+  .slide.compact table.tbl td{ padding:.55rem .9rem; }
+  .tbl-wrap{ overflow-x:auto; margin:1.2rem 0 1.3rem; border-radius:6px; box-shadow:0 8px 20px var(--shadow); }
+  table.tbl{ width:100%; border-collapse:collapse; background:var(--card); font-size:1rem; line-height:1.42; }
+  table.tbl th{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; text-align:left; color:var(--cream); background:var(--cherry); padding:.7rem .9rem; }
+  table.tbl td{ padding:.72rem .9rem; border-top:1px solid var(--rule); vertical-align:top; color:var(--ink); }
+  table.tbl td:first-child{ font-weight:600; color:var(--cherry-dark); }
+  table.tbl tr.key td{ background:var(--cherry-tint); }
+  table.tbl td.none{ font-style:italic; color:var(--ink-faint); }
+
+  .rq-box{ background:var(--card); border:1px solid var(--rule); border-left:6px solid var(--cherry); border-radius:0 6px 6px 0; padding:1.5rem 1.7rem; box-shadow:0 8px 20px var(--shadow); margin:1.2rem 0 1.4rem; }
+  .rq-box p{ font-size:1.42rem; line-height:1.5; margin:0; }
+  .rq-box mark{ background:var(--cherry-tint); color:var(--cherry-dark); padding:0 .2em; border-radius:3px; font-weight:600; }
+  .old-rq{ font-size:1rem; color:var(--ink-faint); margin:0 0 .4rem; }
+  .old-rq s{ text-decoration-color:var(--cherry); }
+
+  .ladders{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:1.3rem 0 1.2rem; }
+  @media (max-width:980px){ .ladders{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .ladders{ grid-template-columns:1fr; } }
+  .ladder{ background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:1rem 1rem 1.1rem; box-shadow:0 6px 16px var(--shadow); display:flex; flex-direction:column; }
+  .ladder .rung{ font-size:.95rem; line-height:1.3; padding:.5rem .6rem; border-radius:4px; color:var(--ink-soft); background:transparent; border:1.5px dashed var(--rule); text-align:center; }
+  .ladder .rung.mine{ background:var(--cherry); color:var(--cream); border:1.5px solid var(--cherry-dark); font-weight:600; }
+  .ladder .step{ text-align:center; color:var(--cherry); font-size:.9rem; line-height:1; padding:.25rem 0; }
+  .ladder .def{ margin-top:.8rem; font-size:.92rem; line-height:1.42; color:var(--ink-soft); flex:1; }
+  .ladder .def b{ color:var(--cherry-dark); }
+  .axis-note{ display:flex; justify-content:space-between; font-family:"IBM Plex Mono", monospace; font-size:.76rem; color:var(--ink-faint); letter-spacing:.04em; }
+
+  .flow{ display:grid; grid-template-columns:repeat(6,1fr); gap:.6rem; margin:1.2rem 0 1.2rem; }
+  @media (max-width:900px){ .flow{ grid-template-columns:1fr 1fr 1fr; } }
+  @media (max-width:520px){ .flow{ grid-template-columns:1fr 1fr; } }
+  .flow .blk{ background:var(--card); border:1px solid var(--rule); border-top:4px solid var(--cherry); border-radius:6px; padding:.75rem .7rem; box-shadow:0 4px 12px var(--shadow); }
+  .flow .blk.hot{ background:var(--cherry); border-color:var(--cherry-dark); }
+  .flow .blk.hot .n, .flow .blk.hot .t, .flow .blk.hot .c{ color:var(--cream); }
+  .flow .n{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.74rem; color:var(--cherry); }
+  .flow .t{ font-weight:600; font-size:1rem; line-height:1.25; margin:.2rem 0 .3rem; }
+  .flow .c{ font-size:.84rem; color:var(--ink-faint); line-height:1.3; }
+  .vignette{ background:var(--cherry-tint); border-radius:6px; padding:1.1rem 1.4rem; margin:0 0 1rem; }
+  .vignette p{ margin:0; font-size:1.15rem; line-height:1.55; font-style:italic; }
+  .vignette .q{ font-style:normal; margin-top:.6rem; font-size:1.02rem; color:var(--cherry-dark); font-weight:600; }
+
+  .three{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1.2rem 0; }
+  @media (max-width:760px){ .three{ grid-template-columns:1fr; } }
+  .three .el{ background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:1rem 1.1rem; box-shadow:0 6px 16px var(--shadow); position:relative; }
+  .three .el .num{ font-family:"IBM Plex Mono", monospace; font-weight:600; color:var(--cream); background:var(--cherry); border-radius:50%; width:1.7rem; height:1.7rem; display:flex; align-items:center; justify-content:center; font-size:.9rem; margin-bottom:.5rem; }
+  .three .el b{ display:block; font-size:1.08rem; margin-bottom:.3rem; }
+  .three .el span{ font-size:.98rem; color:var(--ink-soft); line-height:1.45; }
+
+  .split{ display:grid; grid-template-columns:1fr 1fr; gap:1.3rem; margin:1.2rem 0; }
+  @media (max-width:760px){ .split{ grid-template-columns:1fr; } }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:.5rem; margin:.4rem 0 1rem; }
+  .pill{ font-family:"IBM Plex Mono", monospace; font-weight:600; font-size:.8rem; padding:.35rem .8rem; border-radius:999px; background:var(--card); border:1.5px solid var(--cherry); color:var(--cherry-dark); }
+  .small-note{ font-size:.95rem; color:var(--ink-faint); font-style:italic; margin:.4rem 0 0; }
+  .slide.ai .note-chunk p{ font-size:1.02rem; line-height:1.5; }
+  .slide.ai .note-stack{ gap:.8rem; margin:1rem 0; }
+  .small-note{ font-style:normal !important; color:var(--ink-soft) !important; font-size:1.02rem !important; }
+  table.tbl td.none{ font-style:normal; color:var(--ink-soft); font-weight:600; }
+  table.tbl.tbl-sm{ font-size:.9rem; }
+  table.tbl.tbl-sm td{ padding:.45rem .8rem; }
+  .ladder .rung .lvl{ display:block; font-style:normal; font-family:"IBM Plex Mono", monospace; font-size:.64rem; font-weight:600; letter-spacing:.08em; opacity:.75; margin-bottom:.1rem; }
+  .ladder .def{ font-size:.84rem; line-height:1.38; margin-top:.6rem; }
+  .ladder .rung{ padding:.35rem .5rem; }
+  .revised{ font-family:"IBM Plex Mono", monospace; font-size:.74rem; color:var(--cherry); margin:.9rem 0 0; letter-spacing:.02em; }
+  .revised::before{ content:"✎ "; }
+  .chain{ display:flex; align-items:stretch; gap:.4rem; margin:0 0 1rem; flex-wrap:wrap; }
+  .chain .link{ flex:1 1 150px; background:var(--card); border:1px solid var(--rule); border-radius:6px; padding:.6rem .75rem; font-size:.98rem; line-height:1.35; box-shadow:0 4px 12px var(--shadow); }
+  .chain .link.hot{ background:var(--cherry); color:var(--cream); border-color:var(--cherry-dark); }
+  .chain .lbl, .safq .lbl{ display:block; font-family:"IBM Plex Mono", monospace; font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--cherry); margin-bottom:.2rem; }
+  .chain .link.hot .lbl{ color:var(--cream); opacity:.85; }
+  .chain .arr{ align-self:center; color:var(--cherry); font-size:1.3rem; }
+  @media (max-width:760px){ .chain .arr{ display:none; } }
+  .ladder .rung.listen{ border:1.5px solid var(--cherry); background:var(--cherry-tint); color:var(--cherry-dark); font-style:italic; font-size:.84rem; }
+  .ladder .rung.listen .lvl{ font-style:normal; }
+  .safq{ display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; margin-top:.2rem; }
+  @media (max-width:900px){ .safq{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .safq{ grid-template-columns:1fr; } }
+  .safq > div{ background:var(--card); border:1px solid var(--rule); border-top:3px solid var(--cherry); border-radius:6px; padding:.55rem .7rem; font-size:.86rem; line-height:1.35; color:var(--ink-soft); }
+  .slide.compact .kicker{ margin-bottom:.5rem; }
+  .slide.compact h2{ margin-bottom:.7rem; }
+  .slide.compact .note-chunk{ padding:.8rem 1.2rem; }
+  .slide.compact .note-chunk p{ font-size:1.02rem; line-height:1.5; }
+  .slide.compact .note-stack{ gap:.7rem; }
+  .slide.compact .ladders{ margin:.8rem 0 .6rem; }
+  .slide.compact .ladder{ padding:.8rem .8rem .9rem; }
+  .slide.compact .ladder .step{ padding:.12rem 0; }
+  .slide.compact table.tbl.tbl-sm td{ padding:.36rem .8rem; }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="decor" id="decor"></div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="chrome">
+    <div>← → / space to move</div>
+    <div class="page mono"><b id="pageNum">01</b> / <span id="pageTotal">19</span></div>
+  </div>
+
+  <main id="slides">
+
+    <!-- 1 Title -->
+    <section class="slide">
+      <div class="col">
+        <p class="kicker">PLS 210 · Research Design Part 2</p>
+        <h1 class="big">Family Expectations, Political Voice</h1>
+        <p class="lede">How young women in Kazakhstan who do not consider themselves politically involved understand family expectations in relation to their perceived political ability. Part 2: concepts, design, evidence, ethics.</p>
+        <p class="byline">by mina (pseudonym) · interpretivist · Fall 2026</p>
+      </div>
+    </section>
+
+    <!-- 2 What changed -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">What changed since Part 1, and why</p>
+        <h2>Feedback in, revisions out</h2>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Feedback</th><th>What I changed</th></tr></thead>
+          <tbody>
+            <tr><td>Put "not in politics" into the RQ</td><td>RQ now names women who do not consider themselves politically involved; "describe" became "understand"</td></tr>
+            <tr><td>Lipovka measures leader stereotypes, not own ability</td><td>Expectation now rests on Kandiyoti's bargaining; Lipovka only informs sampling</td></tr>
+            <tr><td>Kazakhstan paragraph: one study per sentence</td><td>Opens with a shared claim from Khairullayeva, Tourtellotte, Kakabayeva, Nurpeissova: roles both constrain and enable, often not framed as "gender"</td></tr>
+            <tr><td>Insider position "stops there"</td><td>Positionality now says what it does to interviews, and what I will do about it</td></tr>
+            <tr><td>Write the guide; don't open with "politics"</td><td>Guide starts with everyday life; a vignette brings politics in without naming it</td></tr>
+            <tr><td>How many, where, how to find them</td><td>10–15 women, 18–25, unmarried, from cities and villages across Kazakhstan</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small-note">Kept: interpretivist positioning. Dropped: "political voice" as a concept, replaced by perceived political ability.</p>
+      </div>
+    </section>
+
+    <!-- 3 RQ -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Revised research question</p>
+        <p class="old-rq"><s>How do young women in Kazakhstan describe the role of family expectations in shaping their sense of ability…</s></p>
+        <div class="rq-box">
+          <p>How do young women in Kazakhstan <mark>who do not consider themselves politically involved</mark> understand family expectations in relation to their <mark>perceived ability to participate in or influence politics</mark>?</p>
+        </div>
+        <ul class="notes">
+          <li>"Not involved" is <b>self-identified</b>: she decides, not me. A gap between what she does and how she sees herself is itself telling.</li>
+          <li>Existing Kazakhstan work hears women already inside politics. This study listens to those outside it.</li>
+        </ul>
+        <p class="revised">revised: "not politically involved" added; "describe" → "understand"</p>
+      </div>
+    </section>
+
+    <!-- 4 Theory → expectation -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Theory → expectation</p>
+        <h2>One mechanism, open outcomes</h2>
+        <div class="rq-box" style="margin-top:.4rem">
+          <p style="font-size:1.2rem">Drawing on Kandiyoti, I expect some women to negotiate gendered family expectations through <mark>strategic trade-offs</mark>.</p>
+        </div>
+        <div class="chain">
+          <div class="link"><span class="lbl">Family expects</span>"Politics is not for girls"</div>
+          <div class="arr">→</div>
+          <div class="link"><span class="lbl">She gives</span>Stays quiet at home</div>
+          <div class="arr">→</div>
+          <div class="link"><span class="lbl">She keeps</span>Support, freedom to study</div>
+          <div class="arr">→</div>
+          <div class="link hot"><span class="lbl">Her ability?</span>Open: three outcomes ↓</div>
+        </div>
+        
+        <div class="three">
+          <div class="el"><div class="num">↑</div><b>Preserving</b><span>"I'm quiet at home, but I still feel I could act."</span></div>
+          <div class="el"><div class="num">↓</div><b>Limiting</b><span>"I've stayed quiet so long, I'm not sure I have anything to say."</span></div>
+          <div class="el"><div class="num">↻</div><b>Reshaping</b><span>What "being able" means to her changes.</span></div>
+        </div>
+        <p class="small-note">Also open to: support, ambivalence, no connection, or simply sharing family expectations. Negative case: she disagrees, but no trade-off appears.</p>
+        <p class="revised">revised: expectation now rests on Kandiyoti, not Lipovka; the Part 1 sequence (family → herself → politics) now structures the interview guide</p>
+      </div>
+    </section>
+
+    <!-- 4b Sources -->
+    <section class="slide compact">
+      <div class="col wide">
+        <p class="kicker">Which source supports what</p>
+        <h2>What each author claims</h2>
+        <div class="tbl-wrap"><table class="tbl tbl-sm">
+          <thead><tr><th>Author</th><th>What they claim</th><th>Supports</th></tr></thead>
+          <tbody>
+            <tr class="key"><td>Kandiyoti (1988)</td><td>Women "strategize within a set of concrete constraints" to "maximize security and optimize life options"</td><td>The trade-off mechanism</td></tr>
+            <tr><td>Mahmood (2005)</td><td>Agency is not only resistance; it can be a capacity to act that forms inside relations of subordination</td><td>Accommodation can be agency</td></tr>
+            <tr><td>Cleuziou &amp; Direnberger (2016)</td><td>Central Asian states promote national gender norms, and women "negotiate, refuse, or promote these norms"</td><td>Negotiation in the region</td></tr>
+            <tr><td>Kakabayeva (2021)</td><td>Politically active Kazakhstani women "carve their political spaces or comply engaging in patriarchal bargains"</td><td>Bargaining in Kazakhstan: activists and official politicians</td></tr>
+            <tr><td>Ahn (2025)</td><td>Argues patriarchal attitudes, more than religiosity, limit women's internal efficacy (weaker support in her own models)</td><td>Outcome: limiting</td></tr>
+            <tr><td>Tourtellotte (2023)</td><td>Mothers with many children used motherhood to legitimize political demands in 2019</td><td>Outcome: preserving / reshaping</td></tr>
+            <tr><td>Türköz (2025); Van Ditmars (2023)</td><td>The family is the most influential early agent of political socialization; attitudes pass from parents to children</td><td>Why family matters</td></tr>
+            <tr><td class="none" style="color:var(--cherry-dark)">The gap</td><td class="none" colspan="2">No study links negotiation to a woman's own political ability for women outside politics</td></tr>
+          </tbody>
+        </table></div>
+        <p class="revised">revised: each source tied to one part of the expectation</p>
+      </div>
+    </section>
+
+    <!-- 5 Positionality -->
+    <section class="slide compact">
+      <div class="col">
+        <p class="kicker">Positionality</p>
+        <h2>A partial insider</h2>
+        <div class="note-stack">
+          <div class="note-chunk">
+            <p class="chunk-label">Who I am to them</p>
+            <p>Same generation, a young woman raised in Kazakhstan, not politically involved. But my own family experience may differ from theirs, as may their upbringing and independence.</p>
+          </div>
+          <div class="note-chunk">
+            <p class="chunk-label">What it does to the interviews</p>
+            <p>They may open up more with a peer, or give answers they think I'll approve of, or leave things unexplained ("you know…"). I may hear constraint where there is support, and my own story echoed in theirs.</p>
+          </div>
+          <div class="note-chunk">
+            <p class="chunk-label">What I'll do about it</p>
+            <p>I won't share my own experience. When something sounds familiar, I ask: "What exactly do they say?" "What do you mean by that?"</p>
+          </div>
+        </div>
+        <p class="revised">revised: now says what being an insider does to interviews, and what I do about it</p>
+      </div>
+    </section>
+
+    <!-- 6 Concepts & ladders -->
+    <section class="slide compact">
+      <div class="col wide">
+        <p class="kicker">Concepts on the ladder of abstraction</p>
+        <h2>Four concepts, each with a parent</h2>
+        <div class="axis-note"><span>HIGH = more abstract, more cases · LOW = more specific, fewer cases</span><span>Toshkov 2016, pp. 91–94</span></div>
+        <div class="ladders">
+          <div class="ladder">
+            <div class="rung"><i class="lvl">HIGH</i>Social norms</div><div class="step">↓</div>
+            <div class="rung"><i class="lvl">MEDIUM</i>Gender norms</div><div class="step">↓</div>
+            <div class="rung mine"><i class="lvl">LOW</i>Gendered family expectations</div><div class="step">↓</div>
+            <div class="rung listen"><i class="lvl">WHAT I LISTEN FOR</i>"My brother can argue with dad, I can't"</div>
+            <div class="def"><b>My working concept</b>, built on Cleuziou &amp; Direnberger and Türköz: what she perceives her family expects of her as a woman, explicit or implicit.</div>
+          </div>
+          <div class="ladder">
+            <div class="rung"><i class="lvl">HIGH</i>Self-concept</div><div class="step">↓</div>
+            <div class="rung mine"><i class="lvl">LOW</i>Her own expectations</div><div class="step">↓</div>
+            <div class="rung listen"><i class="lvl">WHAT I LISTEN FOR</i>"I want a career first, they want me married"</div>
+            <div class="def"><b>My working concept</b> (no author in my list defines it): what she expects of herself. A lateral link, not a rung below.</div>
+          </div>
+          <div class="ladder">
+            <div class="rung"><i class="lvl">HIGH</i>Political attitudes</div><div class="step">↓</div>
+            <div class="rung"><i class="lvl">MEDIUM</i>Political efficacy</div><div class="step">↓</div>
+            <div class="rung mine"><i class="lvl">LOW</i>Perceived political ability</div><div class="step">↓</div>
+            <div class="rung listen"><i class="lvl">WHAT I LISTEN FOR</i>"I could say something if it mattered"</div>
+            <div class="def"><b>Ahn (2025, p. 103):</b> "belief in their capacity to understand and influence political processes". Mine = <b>internal</b> (own ability), not <b>external</b> (institutions respond).</div>
+          </div>
+          <div class="ladder">
+            <div class="rung"><i class="lvl">HIGH</i>Agency</div><div class="step">↓</div>
+            <div class="rung"><i class="lvl">MEDIUM</i>Negotiation</div><div class="step">↓</div>
+            <div class="rung mine"><i class="lvl">LOW</i>Patriarchal bargaining</div><div class="step">↓</div>
+            <div class="rung listen"><i class="lvl">WHAT I LISTEN FOR</i>"I stay quiet so they let me study"</div>
+            <div class="def"><b>Kandiyoti (1988):</b> women "strategize within a set of concrete constraints". <b>Mahmood (2005):</b> agency can form inside subordination. Plain acceptance falls outside.</div>
+          </div>
+        </div>
+        <p class="revised">revised: ladders added with authors' definitions; "political voice" replaced by perceived political ability</p>
+      </div>
+    </section>
+
+    <!-- 7 Concept quality -->
+    <section class="slide">
+      <div class="col">
+        <p class="kicker">Quality of the definitions</p>
+        <h2>Checked against Gerring</h2>
+        <div class="three">
+          <div class="el"><div class="num">1</div><b>Parsimony</b><span>Only attributes that change what falls under a concept.</span></div>
+          <div class="el"><div class="num">2</div><b>Differentiation</b><span>Ability ≠ interest ≠ participation. Ahn measures efficacy through interest; I keep them apart.</span></div>
+          <div class="el"><div class="num">3</div><b>Theoretical utility</b><span>Links her account to efficacy research and to Kandiyoti.</span></div>
+        </div>
+        <p class="small-note"><b>Why these three of Gerring's eight?</b> They match my concepts' main risks: overloaded definitions, ability blurring into interest, and an expectation that must come from theory. Others matter less here: familiarity and resonance are weak for "efficacy", so I never use that word with participants; depth and field utility matter more for fixed measures than for starting points.</p>
+        <p class="tagline">Main risk: conceptual stretching. "Efficacy" may not travel unchanged to Kazakhstan, so the definitions are sensitising starting points I will refine, not force.</p>
+        <span class="cite-chip">Gerring, 1999, p. 367</span><span class="cite-chip">Toshkov, 2016, p. 103</span>
+      </div>
+    </section>
+
+    <!-- 8 Why interviews -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Design choice</p>
+        <h2>Why semi-structured individual interviews</h2>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>Option</th><th>Why not (for this RQ)</th></tr></thead>
+          <tbody>
+            <tr><td>Survey</td><td>Fixes in advance what "able" means; bargaining unfolds as a story, not a number</td></tr>
+            <tr><td>Structured interview</td><td>No room to follow her story, so implicit expectations stay hidden</td></tr>
+            <tr><td>Focus group</td><td>Family accounts are private; I can't guarantee confidentiality in close circles; peers push answers toward "acceptable"</td></tr>
+            <tr class="key"><td>Semi-structured, individual ✓</td><td>Common topics from the concepts allow comparison; flexible probes follow her words; privacy</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small-note">Analysis: interpretive coding and memoing (course toolkit) + a summary of each interview + a participant-by-concept table.</p>
+      </div>
+    </section>
+
+    <!-- 9 Sampling -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Who, how many, where</p>
+        <h2>Finding women outside politics</h2>
+        <div class="pill-row"><span class="pill">10–15 women</span><span class="pill">18–25</span><span class="pill">unmarried</span><span class="pill">grew up in Kazakhstan</span><span class="pill">self-ID: not politically involved</span></div>
+        <div class="split">
+          <div class="card">
+            <h3>Why these criteria</h3>
+            <p><b>18+</b>: she consents herself, not through the family she describes. <b>Unmarried</b>: "family" = family of origin. <b>10–15</b>: depth over breadth; stop when no new kinds of accounts appear.</p>
+          </div>
+          <div class="card">
+            <h3>Variation: city vs village</h3>
+            <p>Patriarchal views are more common in rural Central Asia (Lipovka et al., 2023, p. 377), and Kakabayeva studied only urban, Russian-speaking women (2021, p. 48).</p>
+          </div>
+        </div>
+        <ul class="notes dot">
+          <li><b>In person in Astana</b> (several universities, many students from the regions; working women through contacts) and <b>online across Kazakhstan</b>, through online communities, to reach women in other cities and villages.</li>
+          <li>Screening asks only: "Would you describe yourself as politically involved?" Interviews in Kazakh or Russian, 40–60 min, where she is alone.</li>
+        </ul>
+        <p class="revised">revised: new: how many, where, and how to reach women outside politics</p>
+      </div>
+    </section>
+
+    <!-- 10 Interview guide -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Interview guide</p>
+        <h2>Politics arrives late, and not by name</h2>
+        <div class="flow">
+          <div class="blk"><div class="n">01</div><div class="t">Everyday life</div><div class="c">"Tell me about your day"; how decisions are made at home</div></div>
+          <div class="blk"><div class="n">02</div><div class="t">Family expectations</div><div class="c">"How do you know they expect this?" Same for siblings?</div></div>
+          <div class="blk"><div class="n">03</div><div class="t">Her own expectations</div><div class="c">Similar to or different from her family's?</div></div>
+          <div class="blk hot"><div class="n">04</div><div class="t">Vignette</div><div class="c">Amina and the school petition</div></div>
+          <div class="blk"><div class="n">05</div><div class="t">When she wanted something different</div><div class="c">A real time her wishes differed from her family's: what she did, and why</div></div>
+          <div class="blk"><div class="n">06</div><div class="t">Politics and her ability</div><div class="c">Can she understand politics, take part, influence? Would the akimat listen?</div></div>
+        </div>
+        <div class="vignette">
+          <p>"Amina is 21. Neighbours are collecting signatures against closing a local school. A neighbour asks her to sign and come to a meeting. Her parents say it's not her business."</p>
+          <p class="q">What would Amina do? What would you do? Would you call this political?</p>
+        </div>
+        <p class="small-note">No "bargaining", "trade-off", or "patriarchy" in any question. Closing: "Do you see any connection…?"</p>
+        <p class="revised">revised: new: guide does not open with "politics" (Kakabayeva)</p>
+      </div>
+    </section>
+
+    <!-- 11 What counts as evidence -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Interpretation strategy · evidence</p>
+        <h2>When do I read a story as bargaining?</h2>
+        <div class="three">
+          <div class="el"><div class="num">1</div><b>A gendered expectation</b><span>Stated or implicit: her brother argues politics with their father; for her "it is not done".</span></div>
+          <div class="el"><div class="num">2</div><b>Her response</b><span>Silence, compliance, a workaround. It need not be planned.</span></div>
+          <div class="el"><div class="num">3</div><b>What it keeps or gains</b><span>Support, trust, freedom in study or career.</span></div>
+        </div>
+        <ul class="notes">
+          <li><b>Ability</b> ≠ having opinions. I read how she describes understanding and acting.</li>
+          <li><b>Vignette</b> ≠ behaviour. Bargaining is read only from her own stories.</li>
+          <li><b>Negative case:</b> she disagrees with her family, yet no trade-off appears.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 12 Reading & quality -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Interpretation strategy · reading and quality</p>
+        <h2>Reading meaning, keeping it honest</h2>
+        <div class="split">
+          <div class="card">
+            <h3>How I read</h3>
+            <p>Interpretive coding and memoing: codes start from my concepts but stay open to new ones; memos record my reasoning. Each passage read against the whole interview, then compared across women. Links marked as: hers unprompted · hers only when asked · inferred by me.</p>
+          </div>
+          <div class="card">
+            <h3>How I keep it honest</h3>
+            <p>Non-leading and echo probes ("Not appropriate for you?") · quotations in context · reflexive notes · audit trail of memos · negative case analysis.</p>
+          </div>
+        </div>
+        <p class="tagline">Evaluation standards from the course: thick description, reflexivity, negative cases, audit trails.</p>
+      </div>
+    </section>
+
+    <!-- 13 Data → expectation -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Data and evidence</p>
+        <h2>Each piece of evidence has a job</h2>
+        <div class="tbl-wrap"><table class="tbl tbl-sm">
+          <thead><tr><th>Evidence</th><th>Where it comes from in the interview</th><th>What it tests</th></tr></thead>
+          <tbody>
+            <tr class="key"><td>Stories of disagreement</td><td>"Tell me about a time when what you wanted differed from what your family expected"</td><td>The core: do trade-offs appear?</td></tr>
+            <tr><td>Accounts of ability</td><td>Questions on understanding, taking part, influencing politics</td><td>Does the trade-off preserve, limit, or reshape her ability?</td></tr>
+            <tr><td>Expectations of authorities</td><td>"If you raised an issue with the akimat (local government), what would you expect to happen?"</td><td>Separates "I can act" (internal) from "they would listen" (external)</td></tr>
+            <tr><td>Vignette responses</td><td>The story about Amina and the petition</td><td>What she sees as possible for a woman like her; "Amina would" vs "I would"; what "political" means to her</td></tr>
+            <tr><td>Connections she draws</td><td>Whole interview + last question: "Do you see any connection…?"</td><td>Her own link vs my interpretation</td></tr>
+            <tr><td>Background</td><td>Short screening questions before the interview</td><td>City–village comparison</td></tr>
+          </tbody>
+        </table></div>
+        <div class="safq">
+          <div><span class="lbl">Source</span>Interview transcripts (primary); field notes on pauses, laughter, topic changes; my memos</div>
+          <div><span class="lbl">Access</span>In person in Astana (universities, working women); online across Kazakhstan</div>
+          <div><span class="lbl">Feasibility</span>10–15 × 40–60 min; manual transcription is the slowest step</div>
+          <div><span class="lbl">Quality</span>Self-reports, recalled through the present: but "now" is what my RQ asks</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 Ethics -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Ethical considerations</p>
+        <h2>Low risk, if it stays confidential</h2>
+        <div class="split">
+          <div class="card">
+            <h3>Risks</h3>
+            <p>Family conflict if relatives learn what she said · political exposure if critical remarks leak · distress when recalling conflict.</p>
+          </div>
+          <div class="card">
+            <h3>Safeguards</h3>
+            <p>Separate consent for interview, recording, quotes · skip, stop, withdraw within 2 weeks · interview where she is alone · pause and support contact if distressed · university ethics committee approval first.</p>
+          </div>
+        </div>
+        <ul class="notes dot">
+          <li><b>Storage:</b> pseudonyms at transcription, identifying details generalised, audio deleted after checking, encrypted laptop folder, no cloud; consent forms and key kept apart.</li>
+          <li><b>Course AI rule:</b> no recordings, transcripts, or quotes in any AI tool, including auto-transcription and machine translation. Manual transcription.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 15 Limitations -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">Limitations</p>
+        <h2>What it cannot show, and what it still can</h2>
+        <div class="tbl-wrap"><table class="tbl tbl-sm">
+          <thead><tr><th></th><th>Cannot show</th><th>Can still show</th></tr></thead>
+          <tbody>
+            <tr><td>Scope</td><td>Causes; statistical generalisation</td><td>How women themselves link family and political ability: a first such account in Kazakhstan</td></tr>
+            <tr><td>Sampling</td><td>All young women: small, self-selected, may lean urban</td><td>A range of kinds of accounts, incl. village women earlier work missed</td></tr>
+            <tr><td>Concepts</td><td>One fixed meaning of "involved" or "efficacy"</td><td>What "politics" and "being able" mean to them</td></tr>
+            <tr><td>Data</td><td>What really happened; actual behaviour (vignettes)</td><td>How they make sense of it now, which is what the RQ asks</td></tr>
+            <tr><td>Analysis</td><td>Freedom from my own lens; checked translations</td><td>A visible trail of how each reading was reached</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- 16 AI transparency -->
+    <section class="slide ai">
+      <div class="col">
+        <p class="kicker">AI transparency</p>
+        <h2>What AI did, what I did</h2>
+        <div class="note-stack">
+          <div class="note-chunk">
+            <p class="chunk-label">AI</p>
+            <p>Showed a comparison of reflexive thematic analysis with framework analysis, suggested echo probing, helped structure the methodology, and helped with stricter concept definitions. AI built this web page and condensed my design into slide text.</p>
+          </div>
+          <div class="note-chunk">
+            <p class="chunk-label">Me</p>
+            <p>The design decisions and much of the reasoning behind them: the revised research question, the expectation and its possible outcomes, the sampling criteria, the interview guide and vignette, and the list of risks and limitations. I rejected or narrowed suggestions I disagreed with. I wrote the drafts myself; AI provided feedback and suggested revisions and alternative formulations.</p>
+          </div>
+          <div class="note-chunk">
+            <p class="chunk-label">In the field</p>
+            <p>No participant data will be processed, translated, or analysed using AI.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17 References -->
+    <section class="slide">
+      <div class="col wide">
+        <p class="kicker">References</p>
+        <div class="refs tight">
+          <p>Ahn, S. Y. (2025). Does religion hinder women's political efficacy in Muslim-majority societies? <i>Asian Women, 41</i>(3), 98–116.</p>
+          <p>Cleuziou, J., &amp; Direnberger, L. (2016). Gender and nation in post-Soviet Central Asia. <i>Nationalities Papers, 44</i>(2), 195–206.</p>
+          <p>Gerring, J. (1999). What makes a concept good? <i>Polity, 31</i>(3), 357–393.</p>
+          <p>Kakabayeva, E. (2021). <i>Navigating, carving, bargaining</i> [Master's thesis, Central European University].</p>
+          <p>Kandiyoti, D. (1988). Bargaining with patriarchy. <i>Gender &amp; Society, 2</i>(3), 274–290.</p>
+          <p>Khairullayeva, V., et al. (2022). Gender policy in Kazakhstan. <i>Journal of International Women's Studies, 24</i>(1), Article 25.</p>
+          <p>Lipovka, A., et al. (2023). Women's participation in political leadership. <i>Journal of Eastern European and Central Asian Research, 10</i>(3), 376–386.</p>
+          <p>Mahmood, S. (2005). <i>Politics of piety</i>. Princeton University Press.</p>
+          <p>Nurpeissova, N., et al. (2026). National identity and gender roles in Kazakhstan. <i>Frontiers in Sociology, 11</i>, 1853594.</p>
+          <p>Toshkov, D. (2016). <i>Research design in political science</i>. Palgrave Macmillan.</p>
+          <p>Tourtellotte, L. (2023). In search of shelter. <i>International Labor and Working-Class History, 103</i>, 81–102.</p>
+          <p>Türköz, Ş. (2025). The role of the family in shaping political attitudes. <i>Eskişehir Osmangazi Üniversitesi Sosyal Bilimler Dergisi, 26</i>, 2566–2584.</p>
+          <p>Van Ditmars, M. M. (2023). Political socialization, political gender gaps and the intergenerational transmission of left-right ideology. <i>European Journal of Political Research, 62</i>(1), 3–24.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 Thanks -->
+    <section class="slide closing">
+      <div class="col">
+        <p class="kicker">Thank you</p>
+        <h1 class="big">Questions welcome</h1>
+        <p class="lede">Especially about what I might be wrong about.</p>
+        <span class="byline">mina (pseudonym) · PLS 210 · Research Design Part 2</span>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="controls">
+    <button id="prevBtn" aria-label="Previous slide">←</button>
+    <button id="nextBtn" aria-label="Next slide">→</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var pageNum = document.getElementById('pageNum');
+  var pageTotal = document.getElementById('pageTotal');
+  var progressFill = document.getElementById('progressFill');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var idx = 0;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  pageTotal.textContent = slides.length;
+
+  function restore(){
+    try{
+      var saved = localStorage.getItem('rd-mina-p2-slide');
+      if(saved !== null){
+        var n = parseInt(saved, 10);
+        if(n >= 0 && n < slides.length) idx = n;
+      }
+    }catch(e){}
+  }
+
+  function paint(){
+    pageNum.textContent = String(idx + 1).padStart(2, '0');
+    progressFill.style.width = (((idx + 1) / slides.length) * 100) + '%';
+    try{ localStorage.setItem('rd-mina-p2-slide', idx); }catch(e){}
+  }
+
+  function init(){
+    slides.forEach(function(s, n){ s.classList.toggle('active', n === idx); });
+    paint();
+  }
+
+  function go(newIdx){
+    newIdx = Math.max(0, Math.min(slides.length - 1, newIdx));
+    if(newIdx === idx) return;
+    var dir = newIdx > idx ? 1 : -1;
+    var oldSlide = slides[idx];
+    var newSlide = slides[newIdx];
+    idx = newIdx;
+
+    if(reduced){
+      slides.forEach(function(s,n){ s.classList.toggle('active', n===idx); });
+      paint();
+      return;
+    }
+
+    newSlide.classList.add('no-anim');
+    newSlide.classList.remove('active','exit-left','exit-right','enter-left','enter-right');
+    newSlide.classList.add(dir === 1 ? 'enter-right' : 'enter-left');
+    void newSlide.offsetWidth;
+    newSlide.classList.remove('no-anim');
+
+    requestAnimationFrame(function(){
+      oldSlide.classList.remove('active');
+      oldSlide.classList.add(dir === 1 ? 'exit-left' : 'exit-right');
+      newSlide.classList.remove('enter-right','enter-left');
+      newSlide.classList.add('active');
+    });
+
+    setTimeout(function(){
+      oldSlide.classList.remove('exit-left','exit-right');
+    }, 620);
+
+    paint();
+  }
+
+  prevBtn.addEventListener('click', function(){ go(idx - 1); });
+  nextBtn.addEventListener('click', function(){ go(idx + 1); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); go(idx + 1); }
+    else if(e.key === 'ArrowLeft'){ e.preventDefault(); go(idx - 1); }
+  });
+
+  var touchStartX = null;
+  document.addEventListener('touchstart', function(e){ touchStartX = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if(touchStartX === null) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if(Math.abs(dx) > 50){ dx < 0 ? go(idx + 1) : go(idx - 1); }
+    touchStartX = null;
+  }, {passive:true});
+
+  // decorative floating quotation marks — a quiet nod to "in her own words"
+  if(!reduced){
+    var decor = document.getElementById('decor');
+    var marks = ['\u201C','\u201D','\u2018','\u2019'];
+    var n = 9;
+    for(var i=0;i<n;i++){
+      var el = document.createElement('span');
+      el.className = 'petal';
+      el.textContent = marks[i % marks.length];
+      el.style.left = (Math.random()*94 + 2) + 'vw';
+      el.style.animationDuration = (16 + Math.random()*12) + 's';
+      el.style.animationDelay = (Math.random()*-24) + 's';
+      el.style.fontSize = (2 + Math.random()*2.2) + 'rem';
+      decor.appendChild(el);
+    }
+  }
+
+  restore();
+  init();
+})();
+</script>
+</body>
+</html>
